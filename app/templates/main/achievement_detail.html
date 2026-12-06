@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block title %}業績 {{ achievement.achievement_id }} | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.index') }}">← トップへ戻る</a>　<a href="{{ url_for('main.achievements') }}">業績一覧へ</a></p>
+<h1>業績 {{ achievement.achievement_id }}</h1>
+
+{% if achievement.deleted_at %}
+<div class="flash warning">
+    この業績は削除済みです（{{ achievement.deleted_at.strftime('%Y-%m-%d %H:%M') }}）。公開ページには表示されません。
+    <form method="post" action="{{ url_for('main.achievement_restore', achievement_id=achievement.achievement_id) }}" style="display:inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">復元する</button>
+    </form>
+</div>
+{% endif %}
+
+<p>
+    <span class="badge {{ 'pub' if achievement.is_public else 'priv' }}">{{ "公開" if achievement.is_public else "非公開" }}</span>
+    {% if not achievement.deleted_at %}
+    <a href="{{ url_for('main.achievement_edit', achievement_id=achievement.achievement_id) }}">編集する</a>
+    <form method="post" action="{{ url_for('main.achievement_public', achievement_id=achievement.achievement_id) }}" style="display:inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="value" value="{{ 0 if achievement.is_public else 1 }}">
+        <button type="submit">{{ "非公開にする" if achievement.is_public else "公開にする" }}</button>
+    </form>
+    <form method="post" action="{{ url_for('main.achievement_delete', achievement_id=achievement.achievement_id) }}" style="display:inline"
+          onsubmit="return confirm('この業績を削除しますか？（あとで復元できます）');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">削除する</button>
+    </form>
+    {% endif %}
+</p>
+
+<h2>公開されたときの表示</h2>
+<p class="muted">公開ページと同じ部品で作っています。{{ "いまは非公開のため、公開ページには出ません。" if not achievement.is_public }}</p>
+{% include "public/embed.html" %}
+
+<h2>登録内容</h2>
+<table class="list">
+    <tr><th style="width:12rem">種別</th><td>{{ type_label }}</td></tr>
+    <tr><th>題名</th><td>{{ achievement.title }}</td></tr>
+    {% if achievement.subtitle %}<tr><th>副題</th><td>{{ achievement.subtitle }}</td></tr>{% endif %}
+    {% if achievement.title_en %}<tr><th>英題</th><td>{{ achievement.title_en }}</td></tr>{% endif %}
+    <tr><th>日付（原表記）</th><td>{{ achievement.date_display or "—" }}
+        <span class="muted">{% if parsed %}（読み取り：{{ parsed[0] }}年{% if parsed[1] %}{{ parsed[1] }}月{% endif %}）{% else %}（年月を読み取れません。一覧では末尾になります）{% endif %}</span></td></tr>
+    <tr><th>掲載状況</th><td>{{ achievement.publication_status or "—" }}</td></tr>
+    <tr><th>査読</th><td>{{ {None: "—", 1: "あり", 0: "なし"}.get(achievement.peer_reviewed, "—") }}</td></tr>
+    <tr><th>表示順</th><td>{{ achievement.display_order }}</td></tr>
+    {% set d = achievement.detail %}
+    {% if d %}
+    <tr><th>出版社</th><td>{{ d.publisher or "—" }}</td></tr>
+    <tr><th>掲載誌</th><td>{{ d.journal_name or "—" }}</td></tr>
+    <tr><th>学会・会議名</th><td>{{ d.conference_name or "—" }}</td></tr>
+    <tr><th>巻・号・頁</th><td>{{ d.volume or "—" }} / {{ d.issue or "—" }} / {{ d.pages or "—" }}</td></tr>
+    <tr><th>ISBN / DOI</th><td>{{ d.isbn or "—" }} / {{ d.doi or "—" }}</td></tr>
+    <tr><th>URL</th><td>{{ d.url or "—" }}</td></tr>
+    <tr><th>原記載・メモ</th><td style="white-space:pre-wrap">{{ d.remarks or "—" }}</td></tr>
+    {% endif %}
+    {% if achievement.abstract %}<tr><th>要旨</th><td style="white-space:pre-wrap">{{ achievement.abstract }}</td></tr>{% endif %}
+</table>
+
+<h2>著者</h2>
+<p class="muted">担当部分の記述は、公開ページには出ません。</p>
+<table class="list">
+    <thead><tr><th>順</th><th>表示名</th><th>人物ID</th><th>担当部分（非公開）</th></tr></thead>
+    <tbody>
+    {% for a in achievement.authors %}
+        <tr><td>{{ a.author_order }}</td><td>{{ a.author_name_display or (a.person.name_ja if a.person else "") }}</td>
+            <td>{{ a.person_id }}</td><td>{{ a.contribution or "—" }}{% if a.contribution_status %}　<span class="muted">[{{ a.contribution_status }}]</span>{% endif %}</td></tr>
+    {% else %}
+        <tr><td colspan="4">著者が登録されていません。</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>変更履歴</h2>
+<table class="list">
+    <thead><tr><th>日時</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for log in history %}
+        <tr><td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') if log.created_at else "—" }}</td>
+            <td>{{ {"create": "追加", "update": "更新", "publish": "公開にした", "unpublish": "非公開にした", "delete": "削除", "restore": "復元"}.get(log.action, log.action) }}</td></tr>
+    {% else %}
+        <tr><td colspan="2" class="muted">このツールでの変更履歴はありません。</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

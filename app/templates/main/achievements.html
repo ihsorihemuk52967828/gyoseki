@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+{% block title %}業績一覧 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.index') }}">← トップへ戻る</a></p>
+<h1>{{ "削除済みの業績" if deleted else "業績一覧" }}</h1>
+<p class="muted">{% if deleted %}削除済みの業績です。復元すると、一覧に戻ります。{% else %}非公開を含む全件です。並びは、日付の原表記（和暦）から読み取った年月です。{% endif %}</p>
+<p>
+    {% if not deleted %}<a class="btn" href="{{ url_for('main.achievement_new') }}">＋ 新規追加</a>　<a href="{{ url_for('main.achievements', deleted=1) }}">削除済みを見る</a>
+    {% else %}<a href="{{ url_for('main.achievements') }}">← 業績一覧へ</a>{% endif %}
+</p>
+
+<form class="filter" method="get" action="{{ url_for('main.achievements') }}">
+    <label>種別
+        <select name="type">
+            <option value="">すべて</option>
+            {% for code, name in catalog %}
+            <option value="{{ code }}" {% if filters.type_code == code %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>公開状態
+        <select name="public">
+            <option value="">すべて</option>
+            <option value="1" {% if filters.public == '1' %}selected{% endif %}>公開</option>
+            <option value="0" {% if filters.public == '0' %}selected{% endif %}>非公開</option>
+        </select>
+    </label>
+    <label>キーワード（題名・著者）<input type="search" name="q" maxlength="100" value="{{ filters.keyword or '' }}"></label>
+    <label>並び順
+        <select name="order">
+            <option value="desc" {% if filters.order == 'desc' %}selected{% endif %}>新しい順</option>
+            <option value="asc" {% if filters.order == 'asc' %}selected{% endif %}>古い順</option>
+        </select>
+    </label>
+    {% if deleted %}<input type="hidden" name="deleted" value="1">{% endif %}
+    <button type="submit">絞り込む</button>
+    <a href="{{ url_for('main.achievements') }}">リセット</a>
+</form>
+
+<p>{{ rows | length }}件{% if rows | length != total %}（全{{ total }}件中）{% endif %}</p>
+
+{% if rows %}
+<table class="list">
+    <thead>
+        <tr><th>ID</th><th>種別</th><th>題名</th><th>著者</th><th>日付（原表記）</th><th>公開</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr>
+            <td><a href="{{ url_for('main.achievement_detail', achievement_id=row.id) }}">{{ row.id }}</a></td>
+            <td>{{ row.type_label }}</td>
+            <td>{{ row.title }}</td>
+            <td>{{ row.authors }}</td>
+            <td>{{ row.date_display or "—" }}</td>
+            <td><span class="badge {{ 'pub' if row.is_public else 'priv' }}">{{ "公開" if row.is_public else "非公開" }}</span></td>
+            <td style="white-space:nowrap">
+                <a href="{{ url_for('main.achievement_detail', achievement_id=row.id) }}">詳細</a>
+                {% if not deleted %}
+                <a href="{{ url_for('main.achievement_edit', achievement_id=row.id) }}">編集</a>
+                <form method="post" action="{{ url_for('main.achievement_public', achievement_id=row.id) }}" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="value" value="{{ 0 if row.is_public else 1 }}">
+                    <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+                    <button type="submit">{{ "非公開に" if row.is_public else "公開に" }}</button>
+                </form>
+                {% else %}
+                <form method="post" action="{{ url_for('main.achievement_restore', achievement_id=row.id) }}" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">復元</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>該当する業績はありません。</p>
+{% endif %}
+{% endblock %}
