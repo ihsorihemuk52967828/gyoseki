@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}トップ | 業績管理ツール{% endblock %}
+{% block content %}
+<h1>業績管理ツール</h1>
+<p>{{ user.username }} さん、ログイン中です（権限: {{ user.role }}）。</p>
+<ul>
+    <li><a href="{{ url_for('main.achievements') }}">業績一覧</a>（非公開を含む全件。追加・編集・削除ができます）</li>
+    <li><a href="{{ url_for('main.records_index') }}">その他の記録</a>（経歴、学歴、資格・免許、学会・団体、担当授業、社会貢献、教育活動、研究助成）</li>
+    <li><a href="{{ url_for('main.profile_edit') }}">研究者情報</a>（氏名、研究分野、生年月日・住所など、履歴書に使う個人情報）</li>
+    <li><a href="{{ url_for('main.exports_index') }}">Excel出力</a>（教育研究業績書、履歴書）</li>
+    {% if user.role == 'admin' %}<li><a href="{{ url_for('main.admin_users') }}">利用者管理</a>（利用者の追加・停止・パスワードの再設定）</li>{% endif %}
+    <li><a href="{{ url_for('public.publications_page', preview=1) }}">公開ページのプレビュー</a>（非公開を含む全件。外部には公開されません）</li>
+</ul>
+{% endblock %}

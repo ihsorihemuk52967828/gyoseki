@@ -1,0 +1,33 @@
+{# 業績リスト本体。/publications と /embed/publications で共用する。#}
+{% macro render_authors(authors) -%}
+{%- for author in authors -%}
+{%- if not loop.first %}，{% endif -%}
+{%- if author.is_self %}<strong>{{ author.name }}</strong>{% else %}{{ author.name }}{% endif -%}
+{%- endfor -%}
+{%- endmacro %}
+
+{% for group in groups %}
+<section class="rp-pub__group" id="type-{{ group.code | lower }}">
+    <h2 class="rp-pub__heading">{{ group.name }}<span class="rp-pub__count">（{{ group['items'] | length }}件）</span></h2>
+    <ol class="rp-pub__list">
+        {% for item in group['items'] %}
+        <li class="rp-pub__item">
+            <span class="rp-pub__authors">{{ render_authors(item.authors) }}</span>
+            {%- if item.date_display %}<span class="rp-pub__date">（{{ item.date_display }}）</span>{% endif %}
+            <span class="rp-pub__title">{{ item.title }}{% if item.subtitle %} ― {{ item.subtitle }}{% endif %}</span>
+            {%- set s = item.source -%}
+            {%- set place = s.journal or s.conference or s.publisher -%}
+            {%- if place %}，<span class="rp-pub__source">{{ place }}</span>
+            {%- elif item.source_fallback %}，<span class="rp-pub__source">{{ item.source_fallback }}</span>{% endif -%}
+            {%- if s.volume or s.issue %}，{{ s.volume or '' }}{% if s.issue %}({{ s.issue }}){% endif %}{% endif -%}
+            {%- if s.pages %}，pp.{{ s.pages }}{% endif -%}
+            ．
+            {%- if item.doi %} <a class="rp-pub__link" href="https://doi.org/{{ item.doi | urlencode }}" rel="noopener">DOI</a>{% endif -%}
+            {%- if item.url and (item.url.startswith('https://') or item.url.startswith('http://')) %} <a class="rp-pub__link" href="{{ item.url }}" rel="noopener">リンク</a>{% endif -%}
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% else %}
+<p class="rp-pub__empty">該当する業績はありません。</p>
+{% endfor %}
