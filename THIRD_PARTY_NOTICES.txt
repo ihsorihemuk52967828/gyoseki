@@ -1,0 +1,249 @@
+第三者のソフトウェアについて
+============================================================
+
+本アプリ（業績管理ツール）  Copyright (C) 2026 久米ひろし
+本アプリ（業績管理ツール）は GPL-3.0 以降 で提供されます（LICENSE を参照）。
+本アプリには、次のソフトウェアが含まれています。それぞれのライセンスに従います。
+
+【Python本体と同梱の部品】
+
+  Python
+    ライセンス：PSF-2.0
+    https://docs.python.org/3/license.html
+
+  OpenSSL（libssl、libcrypto）
+    ライセンス：Apache-2.0
+    https://www.openssl.org/source/license.html
+
+  SQLite
+    ライセンス：パブリックドメイン
+    https://sqlite.org/copyright.html
+
+  zlib / zlib-ng
+    ライセンス：zlib License
+    https://github.com/zlib-ng/zlib-ng/blob/develop/LICENSE.md
+
+  XZ Utils（liblzma）
+    ライセンス：パブリックドメイン / 0BSD
+    https://tukaani.org/xz/
+
+  mpdecimal（libmpdec）
+    ライセンス：BSD-2-Clause
+    https://www.bytereef.org/mpdecimal/
+
+  Zstandard（libzstd）
+    ライセンス：BSD-3-Clause（または GPL-2.0）
+    https://github.com/facebook/zstd/blob/dev/LICENSE
+
+  PyInstaller（起動部分）
+    ライセンス：GPL-2.0以降（実行ファイルへの組み込みを許す例外つき）
+    https://pyinstaller.org/en/stable/license.html
+
+
+【Pythonライブラリ】
+
+------------------------------------------------------------
+alembic 1.20.1
+ライセンス：MIT
+作者：['Mike Bayer']
+URL：https://alembic.sqlalchemy.org
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+blinker 1.9.0
+ライセンス：MIT License
+作者：['Jason Kirtland']
+URL：https://github.com/pallets-eco/blinker/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+click 8.5.1
+ライセンス：BSD-3-Clause
+URL：https://github.com/pallets/click/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+et_xmlfile 2.0.0
+ライセンス：MIT; MIT License
+作者：['See AUTHORS.txt', 'charlie.clark@clark-consulting.eu']
+URL：https://foss.heptapod.net/openpyxl/et_xmlfile
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Flask 3.1.3
+ライセンス：BSD-3-Clause
+URL：https://github.com/pallets/flask/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Flask-Login 0.6.3
+ライセンス：MIT; MIT License
+作者：['Matthew Frazier', 'leafstormrush@gmail.com']
+URL：https://github.com/maxcountryman/flask-login
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Flask-SQLAlchemy 3.1.1
+ライセンス：BSD License
+URL：https://flask-sqlalchemy.palletsprojects.com
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Flask-WTF 1.3.0
+ライセンス：BSD License; Copyright 2010 WTForms
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1.  Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+2.  Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+3.  Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+URL：https://flask-wtf.readthedocs.io/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+itsdangerous 2.2.0
+ライセンス：BSD License
+URL：https://github.com/pallets/itsdangerous/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Jinja2 3.1.6
+ライセンス：BSD License
+URL：https://github.com/pallets/jinja/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Mako 1.4.3
+ライセンス：MIT
+作者：['Mike Bayer']
+URL：https://www.makotemplates.org/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+MarkupSafe 3.0.4
+ライセンス：BSD-3-Clause
+URL：https://github.com/pallets/markupsafe/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+openpyxl 3.1.5
+ライセンス：MIT; MIT License
+作者：['See AUTHORS', 'charlie.clark@clark-consulting.eu']
+URL：https://openpyxl.readthedocs.io
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+PyMySQL 1.2.4
+ライセンス：MIT
+作者：['Inada Naoki']
+URL：https://github.com/PyMySQL/PyMySQL/blob/main/CHANGELOG.md
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+python-dotenv 1.2.4
+ライセンス：BSD-3-Clause
+作者：['Saurabh Kumar']
+URL：https://github.com/theskumar/python-dotenv
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+SQLAlchemy 2.1.8
+ライセンス：MIT
+作者：['Mike Bayer']
+URL：https://www.sqlalchemy.org
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+typing_extensions 4.16.0
+ライセンス：PSF-2.0
+作者：['"Guido van Rossum, Jukka Lehtosalo, Łukasz Langa, Michael Lee"']
+URL：https://github.com/python/typing_extensions
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+waitress 3.0.2
+ライセンス：ZPL 2.1; Zope Public License
+作者：['Zope Foundation and Contributors', 'zope-dev@zope.org']
+URL：https://github.com/Pylons/waitress
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+Werkzeug 3.1.9
+ライセンス：BSD-3-Clause
+URL：https://github.com/pallets/werkzeug/
+
+（ライセンス文は、上のURLを参照してください）
+
+------------------------------------------------------------
+WTForms 3.3.2
+ライセンス：BSD License; Copyright 2008 WTForms
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1.  Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+2.  Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+
+3.  Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+URL：https://wtforms.readthedocs.io
+
+（ライセンス文は、上のURLを参照してください）
+
