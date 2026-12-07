@@ -1,0 +1,15 @@
+__pycache__/
+.DS_Store
+.env
+.venv*/
+*.dmg
+*.pyc
+*.sql.bak
+**/.DS_Store
+/*.sql
+# DBのダンプ（個人データ）は入れない。db/ の構造・マスターだけを管理する
+build/
+data/
+dist/
+dmg_assets/
+dmg_src/

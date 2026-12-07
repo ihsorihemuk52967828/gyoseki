@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block title %}記録のCSV入出力 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.records_index') }}">← その他の記録へ</a>　<a href="{{ url_for('main.csv_index') }}">業績のCSV入出力</a></p>
+<h1>記録のCSV入出力</h1>
+<p>経歴・学歴などの記録を、種類ごとにCSVで取り込み・書き出しできます。取り込みは、内容を確認してから確定する2段階です。確定の直前に、現在のデータの控えを自動で残します。</p>
+
+<h2>CSVから取り込む</h2>
+<ol>
+  <li>下の一覧から種類のテンプレート（記入例つき）を保存し、ExcelやNumbersで、列をそろえてデータを作ります。記入例の行は、取り込む前に削除してください。</li>
+  <li>種類を選び、CSVファイルを指定して「確認する」を押します。</li>
+  <li>プレビューで件数・重複・エラー行を確認し、確定します。</li>
+</ol>
+<form method="post" action="{{ url_for('main.records_csv_preview') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>種類
+    <select name="slug" required>
+      {% for spec in specs %}<option value="{{ spec.slug }}">{{ spec.title }}</option>{% endfor %}
+    </select>
+  </label>
+  <input type="file" name="csv_file" accept=".csv,text/csv" required>
+  <button type="submit">確認する</button>
+</form>
+<p class="muted">文字コードは、UTF-8とShift_JISに対応します。日付は「2007-04-01」の形式が標準で、「2007-04」（年月のみ）でも構いません。その場合、開始・取得・入会は1日、終了・退会は月末日として読みます（学歴は区分で決まります）。原表記の列は、そのまま保存されます。</p>
+
+<h2>種類ごとのテンプレートと書き出し</h2>
+<table class="list">
+  <tr><th>種類</th><th>テンプレート</th><th>書き出し</th></tr>
+  {% for spec in specs %}
+  <tr>
+    <td>{{ spec.title }}</td>
+    <td><a href="{{ url_for('main.records_csv_template', slug=spec.slug) }}">テンプレートを保存</a></td>
+    <td><a href="{{ url_for('main.records_csv_export', slug=spec.slug) }}">CSVを書き出す</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

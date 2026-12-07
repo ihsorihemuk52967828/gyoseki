@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block title %}CSV入出力 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.achievements') }}">← 業績一覧へ</a>　<a href="{{ url_for('main.records_csv_index') }}">記録のCSV入出力</a></p>
+<h1>業績のCSV入出力</h1>
+
+<h2>CSVから取り込む</h2>
+<p>過去の提出書類などから作ったCSVを、業績として一括で取り込みます。取り込みは、内容を確認してから確定する2段階です。確定の直前に、現在のデータの控えを自動で残します。</p>
+<ol>
+  <li>まず<a href="{{ url_for('main.csv_template') }}">テンプレート（記入例つき）</a>を保存し、ExcelやNumbersで、列をそろえてデータを作ります。記入例の行は、取り込む前に削除してください。</li>
+  <li>下のフォームでCSVを選び、「確認する」を押します。</li>
+  <li>プレビューで件数・重複・エラー行を確認し、確定します。</li>
+</ol>
+<form method="post" action="{{ url_for('main.csv_preview') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="file" name="csv_file" accept=".csv,text/csv" required>
+  <button type="submit">確認する</button>
+</form>
+<p class="muted">文字コードは、UTF-8とShift_JISに対応します。必須の列は、分類・題名・日付表示です。著者は「; 」（半角セミコロンと空白）で区切ります（「、」区切りも読み取れます）。本人担当部分は、著者に自分の名前がある行で使われます。</p>
+
+<h2>CSVへ書き出す</h2>
+<p>現在の業績を、取り込みと同じ形式のCSVで書き出します。書き出したCSVは、そのまま取り込み直せます。</p>
+<form method="get" action="{{ url_for('main.csv_export') }}">
+  <button type="submit">CSVを書き出す</button>
+</form>
+{% endblock %}
