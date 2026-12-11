@@ -1,0 +1,16 @@
+{# 埋め込み用HTML断片（<html>・<body> なし）。#}
+{% if with_style %}
+<style>
+.rp-pub{line-height:1.7}
+.rp-pub__heading{font-size:1.15em;margin:1.6em 0 .6em;border-bottom:1px solid currentColor;padding-bottom:.2em}
+.rp-pub__count{font-size:.85em;font-weight:normal;margin-left:.3em}
+.rp-pub__list{margin:0;padding-left:1.8em}
+.rp-pub__item{margin:.5em 0}
+.rp-pub__title{font-weight:600}
+.rp-pub__link{margin-left:.4em;font-size:.9em}
+.rp-pub__empty{margin:1em 0}
+</style>
+{% endif %}
+<div class="rp-pub">
+{% include "public/_list.html" %}
+</div>

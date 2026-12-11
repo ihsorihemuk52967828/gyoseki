@@ -1,0 +1,402 @@
+{
+ "achievement_categories": [
+  {
+   "category_id": 1,
+   "category_code": "BOOK",
+   "category_name": "著書",
+   "parent_category_id": null,
+   "display_order": 1,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:27:49",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "category_id": 2,
+   "category_code": "PAPER",
+   "category_name": "学術論文",
+   "parent_category_id": null,
+   "display_order": 2,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:27:49",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "category_id": 3,
+   "category_code": "PRESENTATION",
+   "category_name": "口頭発表・研究発表資料",
+   "parent_category_id": null,
+   "display_order": 3,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:27:49",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "category_id": 4,
+   "category_code": "REPORT",
+   "category_name": "報告書",
+   "parent_category_id": null,
+   "display_order": 4,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:27:49",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "category_id": 5,
+   "category_code": "OTHER",
+   "category_name": "その他",
+   "parent_category_id": null,
+   "display_order": 99,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:27:49",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "category_id": 6,
+   "category_code": "PATENT",
+   "category_name": "特許等",
+   "parent_category_id": null,
+   "display_order": 6,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:39:30",
+   "updated_at": "2026-11-21T19:51:36"
+  },
+  {
+   "category_id": 7,
+   "category_code": "AWARD",
+   "category_name": "受賞歴",
+   "parent_category_id": null,
+   "display_order": 7,
+   "is_active": 1,
+   "created_at": "2026-11-15T19:39:30",
+   "updated_at": "2026-11-21T19:51:36"
+  },
+  {
+   "category_id": 8,
+   "category_code": "PUBLICATION",
+   "category_name": "出版物",
+   "parent_category_id": null,
+   "display_order": 5,
+   "is_active": 1,
+   "created_at": "2026-11-21T19:51:36",
+   "updated_at": "2026-11-21T19:51:36"
+  }
+ ],
+ "education_activity_categories": [
+  {
+   "category_id": 1,
+   "category_code": "E01",
+   "category_name": "教育方法の実践例",
+   "display_order": 1,
+   "is_active": 1
+  },
+  {
+   "category_id": 2,
+   "category_code": "E02",
+   "category_name": "作成した教科書、教材",
+   "display_order": 2,
+   "is_active": 1
+  },
+  {
+   "category_id": 3,
+   "category_code": "E03",
+   "category_name": "教育上の能力に関する大学等の評価",
+   "display_order": 3,
+   "is_active": 1
+  },
+  {
+   "category_id": 4,
+   "category_code": "E04",
+   "category_name": "実務の経験を有する者についての特記事項",
+   "display_order": 4,
+   "is_active": 1
+  },
+  {
+   "category_id": 5,
+   "category_code": "E05",
+   "category_name": "その他",
+   "display_order": 5,
+   "is_active": 1
+  },
+  {
+   "category_id": 6,
+   "category_code": "E06",
+   "category_name": "教育改善に関する研究業績",
+   "display_order": 6,
+   "is_active": 1
+  },
+  {
+   "category_id": 7,
+   "category_code": "E07",
+   "category_name": "特色ある学生指導",
+   "display_order": 7,
+   "is_active": 1
+  },
+  {
+   "category_id": 8,
+   "category_code": "E08",
+   "category_name": "学内における教育関係の活動状況",
+   "display_order": 8,
+   "is_active": 1
+  },
+  {
+   "category_id": 9,
+   "category_code": "E09",
+   "category_name": "対外的教育活動",
+   "display_order": 9,
+   "is_active": 1
+  },
+  {
+   "category_id": 10,
+   "category_code": "E10",
+   "category_name": "大学院教育への貢献",
+   "display_order": 10,
+   "is_active": 1
+  }
+ ],
+ "export_templates": [
+  {
+   "template_id": 1,
+   "template_name": "教育研究業績書",
+   "template_type": "xlsx",
+   "template_path": null,
+   "is_active": 1,
+   "created_at": "2026-11-26T13:34:24",
+   "updated_at": "2026-11-26T13:34:24"
+  }
+ ],
+ "social_activity_categories": [
+  {
+   "category_id": 1,
+   "category_code": "S01",
+   "category_name": "公的貢献（公的審議会・委員会等）",
+   "display_order": 1,
+   "is_active": 1
+  },
+  {
+   "category_id": 2,
+   "category_code": "S02",
+   "category_name": "生涯学習支援・普及・啓発等",
+   "display_order": 2,
+   "is_active": 1
+  },
+  {
+   "category_id": 3,
+   "category_code": "S03",
+   "category_name": "産学連携等（技術移転・相談、役員兼業等）",
+   "display_order": 3,
+   "is_active": 1
+  },
+  {
+   "category_id": 4,
+   "category_code": "S04",
+   "category_name": "国際貢献・国際交流",
+   "display_order": 4,
+   "is_active": 1
+  },
+  {
+   "category_id": 5,
+   "category_code": "S05",
+   "category_name": "その他",
+   "display_order": 5,
+   "is_active": 1
+  }
+ ],
+ "system_settings": [
+  {
+   "setting_key": "default_language",
+   "setting_value": "ja",
+   "description": "標準表示言語",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "setting_key": "default_public",
+   "setting_value": "0",
+   "description": "新規登録データは非公開とする",
+   "updated_at": "2026-11-15T19:27:49"
+  },
+  {
+   "setting_key": "system_name",
+   "setting_value": "研究業績管理システム",
+   "description": "システム名称",
+   "updated_at": "2026-11-15T19:27:49"
+  }
+ ],
+ "export_category_mappings": [
+  {
+   "mapping_id": 1,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E01",
+   "output_category_name": "１　教育方法の実践例",
+   "display_order": 1
+  },
+  {
+   "mapping_id": 2,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E02",
+   "output_category_name": "２　作成した教科書，教材",
+   "display_order": 2
+  },
+  {
+   "mapping_id": 3,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E03",
+   "output_category_name": "３　教育上の能力に関する大学等の評価",
+   "display_order": 3
+  },
+  {
+   "mapping_id": 4,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E04",
+   "output_category_name": "４　実務の経験を有する者についての特記事項",
+   "display_order": 4
+  },
+  {
+   "mapping_id": 5,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E05",
+   "output_category_name": "５　その他",
+   "display_order": 5
+  },
+  {
+   "mapping_id": 6,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E06",
+   "output_category_name": "１　教育改善に関する研究業績",
+   "display_order": 6
+  },
+  {
+   "mapping_id": 7,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E07",
+   "output_category_name": "２　特色ある学生指導",
+   "display_order": 7
+  },
+  {
+   "mapping_id": 8,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E08",
+   "output_category_name": "３　学内における教育関係の活動状況",
+   "display_order": 8
+  },
+  {
+   "mapping_id": 9,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E09",
+   "output_category_name": "４　対外的教育活動",
+   "display_order": 9
+  },
+  {
+   "mapping_id": 10,
+   "template_id": 1,
+   "source_type": "education_activity",
+   "source_category_code": "E10",
+   "output_category_name": "５　大学院教育への貢献",
+   "display_order": 10
+  },
+  {
+   "mapping_id": 11,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "BOOK",
+   "output_category_name": "（著書）",
+   "display_order": 11
+  },
+  {
+   "mapping_id": 12,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "PAPER",
+   "output_category_name": "（学術論文）",
+   "display_order": 12
+  },
+  {
+   "mapping_id": 13,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "PRESENTATION",
+   "output_category_name": "口頭発表・研究発表資料",
+   "display_order": 13
+  },
+  {
+   "mapping_id": 14,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "REPORT",
+   "output_category_name": "報告書",
+   "display_order": 14
+  },
+  {
+   "mapping_id": 15,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "PUBLICATION",
+   "output_category_name": "出版物",
+   "display_order": 15
+  },
+  {
+   "mapping_id": 16,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "OTHER",
+   "output_category_name": "その他",
+   "display_order": 16
+  },
+  {
+   "mapping_id": 17,
+   "template_id": 1,
+   "source_type": "achievement",
+   "source_category_code": "PATENT",
+   "output_category_name": "２　特許等",
+   "display_order": 17
+  },
+  {
+   "mapping_id": 18,
+   "template_id": 1,
+   "source_type": "social_activity",
+   "source_category_code": "public",
+   "output_category_name": "公的貢献（公的審議会・委員会等）",
+   "display_order": 18
+  },
+  {
+   "mapping_id": 19,
+   "template_id": 1,
+   "source_type": "social_activity",
+   "source_category_code": "lifelong",
+   "output_category_name": "生涯学習支援、普及・啓発等",
+   "display_order": 19
+  },
+  {
+   "mapping_id": 20,
+   "template_id": 1,
+   "source_type": "social_activity",
+   "source_category_code": "industry",
+   "output_category_name": "産学連携等（技術移転・相談、役員兼業等）",
+   "display_order": 20
+  },
+  {
+   "mapping_id": 21,
+   "template_id": 1,
+   "source_type": "social_activity",
+   "source_category_code": "international",
+   "output_category_name": "国際貢献・国際交流",
+   "display_order": 21
+  },
+  {
+   "mapping_id": 22,
+   "template_id": 1,
+   "source_type": "social_activity",
+   "source_category_code": "other",
+   "output_category_name": "その他（学内学会等は、この欄に記入）",
+   "display_order": 22
+  }
+ ]
+}

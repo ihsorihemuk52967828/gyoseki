@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}利用者管理 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.index') }}">← トップへ戻る</a></p>
+<h1>利用者管理</h1>
+<p class="muted">利用者は、それぞれ自分の研究者情報・業績・記録だけを扱えます。管理者でも、他の利用者のデータは見られません。停止しても、データは削除されません。</p>
+<p><a class="btn" href="{{ url_for('main.admin_user_new') }}">＋ 利用者を追加</a></p>
+<table class="list">
+    <thead><tr><th>ユーザー名</th><th>研究者</th><th>公開用の識別名</th><th>権限</th><th>状態</th><th>最終ログイン</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for row in users %}
+    {% set u = row.user %}
+    <tr>
+        <td>{{ u.username }}</td>
+        <td>{{ row.researcher_name or '（未設定）' }}</td>
+        <td>{{ row.slug or '' }}</td>
+        <td>{{ '管理者' if u.role == 'admin' else '利用者' }}</td>
+        <td>{% if u.is_active %}<span class="badge pub">有効</span>{% else %}<span class="badge priv">停止中</span>{% endif %}
+            {% if u.must_change_password %}<span class="muted">（初期パスワード）</span>{% endif %}</td>
+        <td>{{ u.last_login_at.strftime('%Y-%m-%d %H:%M') if u.last_login_at else '' }}</td>
+        <td>
+            <form method="post" action="{{ url_for('main.admin_user_active', user_id=u.user_id) }}" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="value" value="{{ 0 if u.is_active else 1 }}">
+                <button type="submit" {% if u.user_id == me and u.is_active %}disabled{% endif %}>{{ '停止' if u.is_active else '再開' }}</button>
+            </form>
+            <a href="{{ url_for('main.admin_user_password', user_id=u.user_id) }}">パスワード再設定</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
