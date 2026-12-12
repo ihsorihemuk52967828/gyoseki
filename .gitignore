@@ -1,0 +1,21 @@
+__pycache__/
+.DS_Store
+.env
+.venv*/
+*.dmg
+*.pyc
+*.sql.bak
+**/.DS_Store
+/*.sql
+# DBのダンプ（個人データ）は入れない。db/ の構造・マスターだけを管理する
+build/
+data/
+dist/
+dmg_assets/
+dmg_src/
+
+# researchmap の取り込み確認用データ（個人情報を含むおそれがあるため、コミットしない）
+docs/researchers*/
+docs/rm_researchers*
+docs/researchmap-*.jsonl
+docs/researchmap.txt
