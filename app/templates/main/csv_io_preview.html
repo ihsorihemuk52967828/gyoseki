@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}CSV取り込みの確認 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.csv_index') }}">← CSV入出力へ</a></p>
+<h1>取り込みの確認</h1>
+<p>全{{ report.summary.total }}行のうち、取り込めるのは{{ report.summary.ok }}行です。重複の疑い {{ report.summary.duplicates }}行、エラーの行 {{ report.summary.errors }}行あります。</p>
+{% if report.warnings %}
+<ul>
+  {% for w in report.warnings %}<li>{{ w }}</li>{% endfor %}
+</ul>
+{% endif %}
+<table class="list">
+  <tr><th>行</th><th>題名</th><th>判定</th><th>備考</th></tr>
+  {% for row in report.rows %}
+  <tr>
+    <td>{{ row.line_no }}</td>
+    <td>{{ row.title or "（題名なし）" }}</td>
+    <td>{% if row.errors %}エラー{% elif row.duplicate %}重複{% else %}取り込み可{% endif %}</td>
+    <td>
+      {% for e in row.errors %}{{ e }}<br>{% endfor %}
+      {% if row.duplicate == "db" %}すでに登録されている業績と一致します。<br>{% endif %}
+      {% if row.duplicate == "file" %}ファイルの中で、前の行と重複しています。<br>{% endif %}
+      {% for w in row.warnings %}{{ w }}<br>{% endfor %}
+      {% if row.new_persons %}新しい人物として登録します：{{ row.new_persons | join("、") }}{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" action="{{ url_for('main.csv_execute') }}"
+      onsubmit="return confirm('この内容で取り込みます。よろしいですか？')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label><input type="checkbox" name="include_duplicates" value="1"> 重複の疑いの行も追加する</label>
+  <button type="submit">この内容で取り込む</button>
+</form>
+{% endblock %}

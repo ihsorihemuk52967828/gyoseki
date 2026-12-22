@@ -1,0 +1,54 @@
+name: Linux build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    # 非公開の開発用リポジトリでは実行しない。公開リポジトリでのみビルドする。
+    if: github.repository == 'ihsorihemuk52967828/gyoseki'
+    name: Linux (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # glibcの互換性のため、少し古めのUbuntuで作る
+          - label: x64
+            runner: ubuntu-22.04
+          - label: arm64
+            runner: ubuntu-22.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Run tests
+        env:
+          GYOSEKI_HOME: ${{ runner.temp }}/gyoseki-home
+          FLASK_SECRET_KEY: test
+          DATABASE_URL: sqlite://
+        run: python -m unittest discover -t . -s tests -p "test_*.py"
+
+      - name: Build Gyoseki
+        run: python -m PyInstaller Gyoseki.spec --noconfirm
+
+      - name: Package as tar.gz
+        run: |
+          version=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' app/version.py)
+          tar -czf "Gyoseki-$version-linux-${{ matrix.label }}.tar.gz" -C dist Gyoseki
+          sha256sum "Gyoseki-$version-linux-${{ matrix.label }}.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gyoseki-linux-${{ matrix.label }}
+          path: Gyoseki-*-linux-${{ matrix.label }}.tar.gz

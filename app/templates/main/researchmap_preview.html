@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+{% block title %}researchmap取り込みの確認 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.researchmap_index') }}">← researchmapから取り込むへ</a></p>
+<h1>取り込みの確認</h1>
+<p>全{{ report.summary.total }}項目のうち、取り込めるのは{{ report.summary.ok }}項目です。重複の疑い {{ report.summary.duplicates }}項目、エラーの項目 {{ report.summary.errors }}項目、未対応の種別 {{ report.summary.unsupported }}項目あります。</p>
+{% if report.warnings %}
+<ul>
+  {% for w in report.warnings %}<li>{{ w }}</li>{% endfor %}
+</ul>
+{% endif %}
+<table class="list">
+  <tr><th>種類</th><th>項目</th><th>判定</th><th>備考</th></tr>
+  {% for row in report.rows %}
+  <tr>
+    <td>{{ row.kind }}</td>
+    <td>{{ row.title or "（空欄）" }}</td>
+    <td>{% if row.unsupported is defined %}未対応{% elif row.errors %}エラー{% elif row.duplicate %}重複{% else %}取り込み可{% endif %}</td>
+    <td>
+      {% if row.unsupported is defined %}種別「{{ row.unsupported }}」は、この段階では取り込めません。<br>{% endif %}
+      {% for e in row.errors %}{{ e }}<br>{% endfor %}
+      {% if row.duplicate == "db" %}すでに登録されている項目と一致します。<br>{% endif %}
+      {% if row.duplicate == "file" %}ファイルの中で、前の項目と重複しています。<br>{% endif %}
+      {% for w in row.warnings %}注意：{{ w }}<br>{% endfor %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<form method="post" action="{{ url_for('main.researchmap_execute') }}"
+      onsubmit="return confirm('この内容で取り込みます。よろしいですか？')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label><input type="checkbox" name="include_duplicates" value="1"> 重複の疑いの項目も追加する</label>
+  <button type="submit">この内容で取り込む</button>
+</form>
+{% endblock %}

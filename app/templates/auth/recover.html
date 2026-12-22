@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block title %}パスワードの再設定{% endblock %}
+{% block content %}
+<h1>パスワードの再設定</h1>
+<p>登録のときに控えた、復旧用の符号が必要です。</p>
+{% for e in errors %}<div class="flash error">{{ e }}</div>{% endfor %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p><label>ユーザー名<br><input name="username" value="{{ username }}" required autocapitalize="off"></label></p>
+  <p><label>復旧用の符号<br><input name="code" required autocomplete="off" placeholder="例：ABCD-EFGH-JKLM-NPQR-STUV" style="width:20rem"></label></p>
+  <p><label>新しいパスワード（12文字以上）<br><input type="password" name="password" required></label></p>
+  <p><label>新しいパスワード（確認）<br><input type="password" name="password2" required></label></p>
+  <button type="submit">再設定する</button>
+</form>
+<p><a href="{{ url_for('auth.login') }}">ログイン画面へ戻る</a></p>
+{% endblock %}

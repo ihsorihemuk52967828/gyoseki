@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}バックアップと復元{% endblock %}
+{% block content %}
+<h1>バックアップと復元</h1>
+
+<h2>バックアップを保存</h2>
+<p>すべてのデータを、1つのzipファイルに保存します。USBメモリや外付けディスクなど、このパソコンの外にも保管してください。</p>
+<p class="muted">zipには、個人情報（住所など）とパスワードの暗号化情報が含まれます。他人に渡さないでください。</p>
+<form method="post" action="{{ url_for('main.backup_download') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">バックアップを保存</button>
+</form>
+
+<h2>バックアップから復元</h2>
+<p>保存したzipを選ぶと、現在のデータを<strong>置き換えます</strong>。置き換える前の状態は、自動で残します（下の一覧）。</p>
+<form method="post" action="{{ url_for('main.backup_restore') }}" enctype="multipart/form-data"
+      onsubmit="return confirm('現在のデータを、選んだバックアップに置き換えます。よろしいですか？')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="file" name="backup_file" accept=".zip" required>
+  <button type="submit">復元</button>
+</form>
+
+<h2>復元の直前に自動保存したデータ</h2>
+{% if autos %}
+<table class="list">
+  <tr><th>ファイル名</th><th>保存日時</th><th>大きさ</th></tr>
+  {% for a in autos %}<tr><td>{{ a.name }}</td><td>{{ a.time }}</td><td>{{ (a.size / 1024)|round|int }} KB</td></tr>{% endfor %}
+</table>
+<p class="muted">保存場所：{{ home }}　（直近5つを残します）</p>
+{% else %}
+<p class="muted">まだありません。</p>
+{% endif %}
+{% endblock %}

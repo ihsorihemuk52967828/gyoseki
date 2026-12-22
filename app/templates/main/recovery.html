@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}復旧用の符号{% endblock %}
+{% block content %}
+<h1>復旧用の符号</h1>
+<p>状態：{% if has_code %}発行済みです。{% else %}<strong>未発行です。</strong>パスワードを忘れたときに備えて、発行してください。{% endif %}</p>
+<p class="muted">新しく発行すると、これまでの符号は、使えなくなります。符号は、発行のときの1回だけ表示されます。</p>
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <p><label>現在のパスワード<br><input type="password" name="password" required></label></p>
+  <button type="submit">符号を{{ "再発行" if has_code else "発行" }}する</button>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Excel出力 | 業績管理ツール{% endblock %}
+{% block content %}
+<h1>Excel出力</h1>
+<p>登録済みのデータ（論理削除されていないもの全件）から、提出用のExcelを作ります。公開・非公開の設定には、関係しません。</p>
+
+<h2>教育研究業績書</h2>
+<p class="muted">業績、教育活動、外部資金、社会貢献を出力します。</p>
+<form method="post" action="{{ url_for('main.exports_gyosekisho') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>
+        年号：
+        {% for value, label in eras.items() %}
+        <label><input type="radio" name="era" value="{{ value }}" {% if value == 'wareki' %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+    </p>
+    <p><button type="submit">ダウンロード</button></p>
+</form>
+
+<h2>履歴書（教員個人調書）</h2>
+<p class="muted">個人情報を含みます。下の3項目は、保存しません。空欄のまま出力して、Excelで入力してもかまいません。</p>
+<form method="post" action="{{ url_for('main.exports_rirekisho') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p>
+        年号：
+        {% for value, label in eras.items() %}
+        <label><input type="radio" name="era" value="{{ value }}" {% if value == 'seireki' %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+        <span class="muted">（様式の記入要領は西暦です）</span>
+    </p>
+    <p><label>性別：<input type="text" name="gender" maxlength="20" size="6"></label></p>
+    {# 大学独自項目を出力しない間は隠す（復活させるときは、この行と下の行のコメントを外す）
+    <p><label>学内通称：<input type="text" name="nickname" maxlength="100" size="20"></label></p>
+    <p><label>健康状態：<input type="text" name="health" maxlength="500" size="40"></label></p>
+    #}
+    <p><button type="submit">ダウンロード</button></p>
+</form>
+<p><a href="{{ url_for('main.index') }}">トップへ戻る</a></p>
+{% endblock %}

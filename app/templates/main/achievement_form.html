@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+{% set is_new = (mode == "new") %}
+{% block title %}{{ "業績の追加" if is_new else "業績の編集" }} | 業績管理ツール{% endblock %}
+{% macro err(name) %}{% if form.errors.get(name) %}<span class="field-error">{{ form.errors[name] }}</span>{% endif %}{% endmacro %}
+{% block content %}
+<style>
+    .field-error { color: var(--off); font-size:.9rem; display:block; }
+    form.edit fieldset { border:1px solid var(--line); border-radius:.5rem; margin:1rem 0; padding:.6rem 1rem 1rem; }
+    form.edit legend { font-weight:700; padding:0 .4rem; }
+    form.edit .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.6rem 1rem; }
+    form.edit label { display:flex; flex-direction:column; font-size:.9rem; color:var(--muted); }
+    form.edit input[type=text], form.edit input[type=number], form.edit select, form.edit textarea { font:inherit; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:.3rem; padding:.3rem .5rem; }
+    form.edit textarea { min-height:4.5rem; }
+    form.edit .wide { grid-column:1 / -1; }
+    table.authors td, table.authors th { padding:.2rem .3rem; vertical-align:top; }
+    table.authors input[type=text] { width:100%; box-sizing:border-box; }
+    .actions { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+</style>
+
+<p><a href="{{ url_for('main.index') }}">← トップへ戻る</a>　<a href="{{ url_for('main.achievements') }}">業績一覧へ</a>
+   {% if not is_new %}　<a href="{{ url_for('main.achievement_detail', achievement_id=achievement.achievement_id) }}">詳細へ戻る</a>{% endif %}</p>
+<h1>{{ "業績の追加" if is_new else "業績の編集（ID " ~ achievement.achievement_id ~ "）" }}</h1>
+
+<form class="edit" method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="version" value="{{ form.version }}">
+
+    {% if form.errors %}
+    <div class="flash error">
+        入力に誤りがあります。
+        <ul>{% for key, message in form.errors.items() %}<li>{{ message }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% set v = form.fields %}
+    <fieldset>
+        <legend>基本</legend>
+        <div class="grid">
+            <label>種別（必須）
+                <select name="achievement_type">
+                    <option value="">選んでください</option>
+                    {% for code, name in catalog %}<option value="{{ code }}" {% if v.achievement_type == code %}selected{% endif %}>{{ name }}</option>{% endfor %}
+                </select>{{ err('achievement_type') }}
+            </label>
+            <label>日付（原表記）
+                <input type="text" name="date_display" maxlength="100" value="{{ v.date_display }}" placeholder="例：平成14年3月">
+                <span class="muted">補完はしません。例：平成14年3月、令和8年9月1日、印刷中</span>{{ err('date_display') }}
+            </label>
+            <label>掲載状況
+                <input type="text" name="publication_status" maxlength="50" value="{{ v.publication_status }}">{{ err('publication_status') }}
+            </label>
+            <label>査読
+                <select name="peer_reviewed">
+                    <option value="" {% if v.peer_reviewed == '' %}selected{% endif %}>未設定</option>
+                    <option value="1" {% if v.peer_reviewed == '1' %}selected{% endif %}>あり</option>
+                    <option value="0" {% if v.peer_reviewed == '0' %}selected{% endif %}>なし</option>
+                </select>{{ err('peer_reviewed') }}
+            </label>
+            <label class="wide">題名（必須）
+                <input type="text" name="title" maxlength="500" value="{{ v.title }}">{{ err('title') }}
+            </label>
+            <label class="wide">副題
+                <input type="text" name="subtitle" maxlength="500" value="{{ v.subtitle }}">{{ err('subtitle') }}
+            </label>
+            <label class="wide">英題
+                <input type="text" name="title_en" maxlength="500" value="{{ v.title_en }}">{{ err('title_en') }}
+            </label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>書誌</legend>
+        <div class="grid">
+            <label>出版社<input type="text" name="publisher" maxlength="300" value="{{ v.publisher }}">{{ err('publisher') }}</label>
+            <label>掲載誌<input type="text" name="journal_name" maxlength="300" value="{{ v.journal_name }}">{{ err('journal_name') }}</label>
+            <label class="wide">学会・会議名<input type="text" name="conference_name" maxlength="300" value="{{ v.conference_name }}">{{ err('conference_name') }}</label>
+            <label>巻<input type="text" name="volume" maxlength="50" value="{{ v.volume }}">{{ err('volume') }}</label>
+            <label>号<input type="text" name="issue" maxlength="50" value="{{ v.issue }}">{{ err('issue') }}</label>
+            <label>頁<input type="text" name="pages" maxlength="100" value="{{ v.pages }}" placeholder="例：45-55">{{ err('pages') }}</label>
+            <label>ISBN<input type="text" name="isbn" maxlength="30" value="{{ v.isbn }}">{{ err('isbn') }}</label>
+            <label>DOI<input type="text" name="doi" maxlength="255" value="{{ v.doi }}" placeholder="10.xxxx/...">{{ err('doi') }}</label>
+            <label>言語<input type="text" name="language" maxlength="50" value="{{ v.language }}">{{ err('language') }}</label>
+            <label class="wide">URL<input type="text" name="url" maxlength="1000" value="{{ v.url }}" placeholder="https://...">{{ err('url') }}</label>
+            <label class="wide">原記載・メモ
+                <textarea name="remarks">{{ v.remarks }}</textarea>
+                <span class="muted">書誌項目に分けられない業績では、この内容が公開ページの出典欄に表示されます。</span>
+            </label>
+            <label class="wide">要旨<textarea name="abstract">{{ v.abstract }}</textarea></label>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>著者</legend>
+        <p class="muted">「順」の数字の小さい順に並びます。「削除」にチェックすると、保存時にその行を外します。新しい著者は、空の行に表示名を入れてください（登録済みの人物と同じ名前なら、同じ人物として扱います）。担当部分の記述は公開されません。</p>
+        {% for key, message in form.errors.items() if key.startswith('a') and key[1:].isdigit() %}<span class="field-error">{{ message }}</span>{% endfor %}
+        <input type="hidden" name="a_count" value="{{ form.authors | length }}">
+        <table class="authors" style="width:100%">
+            <thead><tr><th style="width:4rem">順</th><th style="width:28%">表示名</th><th>担当部分（非公開）</th><th style="width:4rem">削除</th></tr></thead>
+            <tbody>
+            {% for a in form.authors %}
+                {% set i = loop.index0 %}
+                <tr>
+                    <td><input type="number" name="a{{ i }}_order" min="1" max="99" value="{{ a.order }}" style="width:3.5rem">
+                        <input type="hidden" name="a{{ i }}_person" value="{{ a.person_id }}"></td>
+                    <td><input type="text" name="a{{ i }}_name" maxlength="300" value="{{ a.name }}"></td>
+                    <td><textarea name="a{{ i }}_contrib" rows="2" style="width:100%; box-sizing:border-box; min-height:2.6rem">{{ a.contribution }}</textarea></td>
+                    <td>{% if a.person_id %}<input type="checkbox" name="a{{ i }}_delete" value="1" {% if a.delete %}checked{% endif %}>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p><button type="submit" name="add_rows" value="1">著者の行を追加して再表示（保存はしません）</button></p>
+    </fieldset>
+
+    <fieldset>
+        <legend>公開</legend>
+        <div class="grid">
+            <label style="flex-direction:row; gap:.5rem; align-items:center">
+                <input type="checkbox" name="is_public" value="1" {% if v.is_public %}checked{% endif %}> 公開する
+            </label>
+            <label>表示順（空欄＝自動：同じ種別の最後の番号＋1）
+                <input type="number" name="display_order" min="0" value="{{ v.display_order }}" placeholder="自動" style="width:7rem">{{ err('display_order') }}
+            </label>
+        </div>
+        {% if parsed %}<p class="muted">日付の原表記から読み取れる年月：{{ parsed[0] }}年{% if parsed[1] %}{{ parsed[1] }}月{% endif %}（一覧の並びに使います。データには保存しません）</p>{% endif %}
+    </fieldset>
+
+    <div class="actions">
+        <button type="submit">{{ "追加する" if is_new else "保存する" }}</button>
+        <a href="{{ url_for('main.achievements') if is_new else url_for('main.achievement_detail', achievement_id=achievement.achievement_id) }}">キャンセル</a>
+    </div>
+</form>
+{% endblock %}

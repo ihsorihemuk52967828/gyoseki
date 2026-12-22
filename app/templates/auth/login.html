@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ログイン | 業績管理ツール</title>
+</head>
+<body>
+    <main>
+        <h1>業績管理ツール</h1>
+        <h2>ログイン</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul>
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('auth.login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <p>
+                <label for="username">ユーザー名</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </p>
+
+            <p>
+                <label for="password">パスワード</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </p>
+
+            <button type="submit">ログイン</button>
+        </form>
+{% if config.get('STANDALONE') %}<p><a href="{{ url_for('recovery.recover') }}">パスワードを忘れた方</a></p>{% endif %}
+    </main>
+</body>
+</html>

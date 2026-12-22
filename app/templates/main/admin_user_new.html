@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}利用者の追加 | 業績管理ツール{% endblock %}
+{% block content %}
+<h1>利用者の追加</h1>
+<p class="muted">追加すると、その利用者専用の研究者情報も作られます。利用者は、最初のログイン後に、パスワードの変更を求められます。</p>
+<form method="post" action="{{ url_for('main.admin_user_new') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p><label>ユーザー名（英数字と . _ - 、3〜50字）<br><input type="text" name="username" value="{{ form.username or '' }}" size="30" autocomplete="off"></label>
+        {% if errors.username %}<br><span class="flash error">{{ errors.username }}</span>{% endif %}</p>
+    <p><label>氏名（研究者として登録されます）<br><input type="text" name="display_name" value="{{ form.display_name or '' }}" size="30" maxlength="100"></label>
+        {% if errors.display_name %}<br><span class="flash error">{{ errors.display_name }}</span>{% endif %}</p>
+    <p><label>初期パスワード（12文字以上）<br><input type="password" name="password" size="30" autocomplete="new-password"></label>
+        {% if errors.password %}<br><span class="flash error">{{ errors.password }}</span>{% endif %}</p>
+    <p><label>初期パスワード（確認）<br><input type="password" name="password_confirm" size="30" autocomplete="new-password"></label>
+        {% if errors.password_confirm %}<br><span class="flash error">{{ errors.password_confirm }}</span>{% endif %}</p>
+    <p><button type="submit">追加する</button> <a href="{{ url_for('main.admin_users') }}">戻る</a></p>
+</form>
+{% endblock %}
