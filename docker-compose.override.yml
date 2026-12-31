@@ -1,0 +1,9 @@
+# この Mac の試用環境専用の上書き設定（リポジトリには含めない）。
+# 既存の data/db は改名前に research_profile の名前で初期化されているため、
+# app の接続先をそちらに合わせる。
+services:
+  app:
+    environment:
+      DB_NAME: research_profile
+      DB_USER: research_profile_app
+      DB_PASSWORD: research_profile_docker

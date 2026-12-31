@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_DATABASE: gyoseki
+      MARIADB_USER: gyoseki_app
+      MARIADB_PASSWORD: gyoseki_docker
+    volumes:
+      - ./data/db:/var/lib/mysql
+      # 初回起動時だけ、このフォルダのSQLが番号順に実行される
+      - ${DATA_DIR:-../gyoseki-data}:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: gyoseki
+      DB_USER: gyoseki_app
+      DB_PASSWORD: gyoseki_docker
+      SESSION_COOKIE_SECURE: "0"
+    volumes:
+      - ./data/app:/data
+    ports:
+      - "127.0.0.1:${APP_PORT:-5050}:5050"

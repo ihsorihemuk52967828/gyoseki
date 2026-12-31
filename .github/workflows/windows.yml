@@ -1,0 +1,55 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    # 非公開の開発用リポジトリでは実行しない。公開リポジトリでのみビルドする。
+    if: github.repository == 'ihsorihemuk52967828/gyoseki'
+    name: Windows (${{ matrix.label }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: x64
+            runner: windows-latest
+          - label: arm64
+            runner: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Run tests
+        env:
+          GYOSEKI_HOME: ${{ runner.temp }}\gyoseki-home
+          FLASK_SECRET_KEY: test
+          DATABASE_URL: sqlite://
+        run: python -m unittest discover -t . -s tests -p "test_*.py"
+
+      - name: Build Gyoseki.exe
+        run: python -m PyInstaller Gyoseki.spec --noconfirm
+
+      - name: Package as zip
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path app/version.py -Pattern 'VERSION = "(.+)"').Matches[0].Groups[1].Value
+          $zip = "Gyoseki-$version-windows-${{ matrix.label }}.zip"
+          Compress-Archive -Path dist/Gyoseki -DestinationPath $zip
+          Get-FileHash $zip -Algorithm SHA256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gyoseki-windows-${{ matrix.label }}
+          path: Gyoseki-*-windows-${{ matrix.label }}.zip

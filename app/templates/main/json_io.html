@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block title %}JSON入出力 | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.index') }}">← トップへ</a>　<a href="{{ url_for('main.csv_index') }}">業績のCSV入出力</a>　<a href="{{ url_for('main.records_csv_index') }}">記録のCSV入出力</a></p>
+<h1>JSON入出力</h1>
+<p>業績と記録のすべてを、1つのJSONファイルに書き出し・取り込みできます。日付の原表記と西暦の日付、金額や公開の設定まで、そのままの形で往復できます。他の道具でデータを扱う場合や、別の環境へまとめて移す場合に使います（データベースの保全には、バックアップをお使いください）。</p>
+
+<h2>JSONから取り込む</h2>
+<form method="post" action="{{ url_for('main.json_preview') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="file" name="json_file" accept=".json,application/json" required>
+  <button type="submit">確認する</button>
+</form>
+<p class="muted">取り込みは、内容を確認してから確定する2段階です。確定の直前に、現在のデータの控えを自動で残します。すでに登録されている項目と一致するものは、重複として既定では飛ばします。</p>
+
+<h2>JSONへ書き出す</h2>
+<p><a href="{{ url_for('main.json_export') }}">JSONを書き出す</a></p>
+
+<h2>researchmapとのやり取り</h2>
+<p><a href="{{ url_for('main.researchmap_index') }}">researchmapから取り込む</a>（業績の4種が対象です）</p>
+{% endblock %}

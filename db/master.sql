@@ -1,0 +1,118 @@
+/*M!999999\- enable the sandbox mode */ 
+
+SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT;
+SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS;
+SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION;
+SET NAMES utf8mb4;
+SET @OLD_TIME_ZONE=@@TIME_ZONE;
+SET TIME_ZONE='+00:00';
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO';
+/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `achievement_categories` WRITE;
+ALTER TABLE `achievement_categories` DISABLE KEYS;
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (1,'BOOK','著書',NULL,1,1,'2026-11-15 19:27:49','2026-11-15 19:27:49');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (2,'PAPER','学術論文',NULL,2,1,'2026-11-15 19:27:49','2026-11-15 19:27:49');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (3,'PRESENTATION','口頭発表・研究発表資料',NULL,3,1,'2026-11-15 19:27:49','2026-11-15 19:27:49');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (4,'REPORT','報告書',NULL,4,1,'2026-11-15 19:27:49','2026-11-15 19:27:49');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (5,'OTHER','その他',NULL,99,1,'2026-11-15 19:27:49','2026-11-15 19:27:49');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (6,'PATENT','特許等',NULL,6,1,'2026-11-15 19:39:30','2026-11-21 19:51:36');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (7,'AWARD','受賞歴',NULL,7,1,'2026-11-15 19:39:30','2026-11-21 19:51:36');
+INSERT INTO `achievement_categories` (`category_id`, `category_code`, `category_name`, `parent_category_id`, `display_order`, `is_active`, `created_at`, `updated_at`) VALUES (8,'PUBLICATION','出版物',NULL,5,1,'2026-11-21 19:51:36','2026-11-21 19:51:36');
+ALTER TABLE `achievement_categories` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `education_activity_categories` WRITE;
+ALTER TABLE `education_activity_categories` DISABLE KEYS;
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (1,'E01','教育方法の実践例',1,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (2,'E02','作成した教科書、教材',2,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (3,'E03','教育上の能力に関する大学等の評価',3,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (4,'E04','実務の経験を有する者についての特記事項',4,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (5,'E05','その他',5,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (6,'E06','教育改善に関する研究業績',6,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (7,'E07','特色ある学生指導',7,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (8,'E08','学内における教育関係の活動状況',8,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (9,'E09','対外的教育活動',9,1);
+INSERT INTO `education_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (10,'E10','大学院教育への貢献',10,1);
+ALTER TABLE `education_activity_categories` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `social_activity_categories` WRITE;
+ALTER TABLE `social_activity_categories` DISABLE KEYS;
+INSERT INTO `social_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (1,'S01','公的貢献（公的審議会・委員会等）',1,1);
+INSERT INTO `social_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (2,'S02','生涯学習支援・普及・啓発等',2,1);
+INSERT INTO `social_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (3,'S03','産学連携等（技術移転・相談、役員兼業等）',3,1);
+INSERT INTO `social_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (4,'S04','国際貢献・国際交流',4,1);
+INSERT INTO `social_activity_categories` (`category_id`, `category_code`, `category_name`, `display_order`, `is_active`) VALUES (5,'S05','その他',5,1);
+ALTER TABLE `social_activity_categories` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `export_templates` WRITE;
+ALTER TABLE `export_templates` DISABLE KEYS;
+INSERT INTO `export_templates` (`template_id`, `template_name`, `template_type`, `template_path`, `is_active`, `created_at`, `updated_at`) VALUES (1,'教育研究業績書','xlsx',NULL,1,'2026-11-26 13:34:24','2026-11-26 13:34:24');
+ALTER TABLE `export_templates` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `export_category_mappings` WRITE;
+ALTER TABLE `export_category_mappings` DISABLE KEYS;
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (1,1,'education_activity','E01','１　教育方法の実践例',1);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (2,1,'education_activity','E02','２　作成した教科書，教材',2);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (3,1,'education_activity','E03','３　教育上の能力に関する大学等の評価',3);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (4,1,'education_activity','E04','４　実務の経験を有する者についての特記事項',4);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (5,1,'education_activity','E05','５　その他',5);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (6,1,'education_activity','E06','１　教育改善に関する研究業績',6);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (7,1,'education_activity','E07','２　特色ある学生指導',7);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (8,1,'education_activity','E08','３　学内における教育関係の活動状況',8);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (9,1,'education_activity','E09','４　対外的教育活動',9);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (10,1,'education_activity','E10','５　大学院教育への貢献',10);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (11,1,'achievement','BOOK','（著書）',11);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (12,1,'achievement','PAPER','（学術論文）',12);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (13,1,'achievement','PRESENTATION','口頭発表・研究発表資料',13);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (14,1,'achievement','REPORT','報告書',14);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (15,1,'achievement','PUBLICATION','出版物',15);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (16,1,'achievement','OTHER','その他',16);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (17,1,'achievement','PATENT','２　特許等',17);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (18,1,'social_activity','public','公的貢献（公的審議会・委員会等）',18);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (19,1,'social_activity','lifelong','生涯学習支援、普及・啓発等',19);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (20,1,'social_activity','industry','産学連携等（技術移転・相談、役員兼業等）',20);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (21,1,'social_activity','international','国際貢献・国際交流',21);
+INSERT INTO `export_category_mappings` (`mapping_id`, `template_id`, `source_type`, `source_category_code`, `output_category_name`, `display_order`) VALUES (22,1,'social_activity','other','その他（学内学会等は、この欄に記入）',22);
+ALTER TABLE `export_category_mappings` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+
+SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
+LOCK TABLES `system_settings` WRITE;
+ALTER TABLE `system_settings` DISABLE KEYS;
+INSERT INTO `system_settings` (`setting_key`, `setting_value`, `description`, `updated_at`) VALUES ('default_language','ja','標準表示言語','2026-11-15 19:27:49');
+INSERT INTO `system_settings` (`setting_key`, `setting_value`, `description`, `updated_at`) VALUES ('default_public','0','新規登録データは非公開とする','2026-11-15 19:27:49');
+INSERT INTO `system_settings` (`setting_key`, `setting_value`, `description`, `updated_at`) VALUES ('system_name','研究業績管理システム','システム名称','2026-11-15 19:27:49');
+ALTER TABLE `system_settings` ENABLE KEYS;
+UNLOCK TABLES;
+COMMIT;
+SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
+SET TIME_ZONE=@OLD_TIME_ZONE;
+
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT;
+SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS;
+SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION;
+/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
+

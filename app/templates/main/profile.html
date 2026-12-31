@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block title %}研究者情報 | 業績管理ツール{% endblock %}
+{% macro field(f) %}
+<p>
+    <label>{{ f.label }}{% if f.required %}<span class="muted">（必須）</span>{% endif %}<br>
+    {% if f.kind == 'textarea' %}
+    <textarea name="{{ f.name }}" rows="3" cols="60" {% if f.max %}maxlength="{{ f.max }}"{% endif %}>{{ f.value }}</textarea>
+    {% elif f.kind == 'date' %}
+    <input type="date" name="{{ f.name }}" value="{{ f.value }}">
+    {% else %}
+    <input type="{{ 'email' if f.kind == 'email' else 'url' if f.kind == 'url' else 'text' }}" name="{{ f.name }}" value="{{ f.value }}" size="50" {% if f.max %}maxlength="{{ f.max }}"{% endif %}>
+    {% endif %}
+    </label>
+    {% if f.help %}<br><span class="muted">{{ f.help }}</span>{% endif %}
+    {% if f.error %}<br><span class="flash error">{{ f.error }}</span>{% endif %}
+</p>
+{% endmacro %}
+{% block content %}
+<h1>研究者情報</h1>
+<form method="post" action="{{ url_for('main.profile_edit') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="version" value="{{ version }}">
+
+    <h2>基本情報</h2>
+    {% for f in basic %}{{ field(f) }}{% endfor %}
+    <p>
+        <label><input type="checkbox" name="is_public" value="1" {% if is_public %}checked{% endif %}>
+        公開ページに、研究者名と業績を表示する</label><br>
+        <span class="muted">オフにすると、公開用の業績一覧（WordPress 連携を含む）が、表示されなくなります。</span>
+    </p>
+
+    <h2>履歴書などに使う個人情報</h2>
+    <p class="muted">公開ページには、出力されません。教育研究業績書・履歴書のExcel出力に使います。健康状態は、保存しません（出力画面で入力します）。</p>
+    {% for f in private %}{{ field(f) }}{% endfor %}
+
+    <p><button type="submit">保存</button> <a href="{{ url_for('main.index') }}">トップへ戻る</a></p>
+</form>
+{% endblock %}

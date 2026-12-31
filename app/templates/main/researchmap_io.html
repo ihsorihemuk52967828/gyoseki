@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}researchmapから取り込む | 業績管理ツール{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('main.json_index') }}">← JSON入出力へ</a></p>
+<h1>researchmapから取り込む</h1>
+<p>researchmap の「研究者・業績エクスポート」で書き出した JSON ファイルを取り込みます。対象は、業績（論文、講演・口頭発表等、書籍等出版物、MISC、受賞）と、記録（経歴、学歴、研究課題、担当授業、所属学協会）です。資格・免許、教育活動、社会貢献、委員歴などは、researchmap 側に対応する種別がない等のため対象外で、確認の画面でお知らせします。</p>
+
+<h2>researchmapのJSONから取り込む</h2>
+<form method="post" action="{{ url_for('main.researchmap_preview') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="file" name="json_file" accept=".json,.jsonl,application/json" required>
+  <button type="submit">確認する</button>
+</form>
+<p class="muted">取り込みは、内容を確認してから確定する2段階です。確定の直前に、現在のデータの控えを自動で残します。すでに登録されている項目と一致するものは、重複として既定では飛ばします。公開範囲は、researchmap の設定を引き継ぎます（研究者のみ・非公開は、こちらでも非公開になります）。</p>
+
+<h2>researchmap形式で書き出す</h2>
+<p>業績（学術論文、口頭発表・研究発表資料、著書、報告書、その他、受賞歴）と、記録（経歴、学歴、研究助成、担当授業、学会・団体）を、researchmap の取り込みに使える JSONL 形式で書き出します。書き出したファイルは、researchmap の「研究者・業績インポート」で取り込めます。項目 ID は付けないため、researchmap 側では新規として取り込まれます。</p>
+<p><a href="{{ url_for('main.researchmap_export') }}">researchmap形式で書き出す</a></p>
+<p class="muted">日付は、Gyoseki の日付表示から西暦への変換を試みます（和暦にも対応）。変換できないものは日付なしで書き出し、画面でお知らせします。出版物・特許等・受賞歴は、対象外として画面でお知らせします。</p>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}復旧用の符号{% endblock %}
+{% block content %}
+<h1>復旧用の符号</h1>
+<p>パスワードを忘れたときに、この符号で、パスワードを再設定できます。<strong>この画面にしか、表示されません。</strong>紙に書き写すか、印刷して、安全な場所に保管してください。</p>
+<p style="font-size:1.7rem;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;border:2px solid var(--line);border-radius:.5rem;padding:.8rem 1.2rem;display:inline-block;user-select:all">{{ code }}</p>
+<p class="muted">この符号を知っている人は、パスワードを再設定できます。他の人に見られない場所に保管してください。</p>
+<p><button type="button" onclick="window.print()">印刷する</button></p>
+<p><label><input type="checkbox" id="saved"> 符号を控えました</label></p>
+<p><a class="btn" id="go" href="{{ next_url }}" style="pointer-events:none;opacity:.4">続ける</a></p>
+<script>
+document.getElementById("saved").addEventListener("change", function () {
+  var go = document.getElementById("go");
+  go.style.pointerEvents = this.checked ? "auto" : "none";
+  go.style.opacity = this.checked ? "1" : ".4";
+});
+</script>
+{% endblock %}

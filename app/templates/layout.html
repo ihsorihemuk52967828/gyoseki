@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}業績管理ツール{% endblock %}</title>
+    <style>
+        :root { color-scheme: light dark; --fg:#1d2330; --bg:#fff; --muted:#5b6475; --line:#d5dae3; --accent:#1f5fbf; --band:#f3f5f9; --ok:#1c7c3a; --off:#8a5a00; }
+        @media (prefers-color-scheme: dark) { :root { --fg:#e6e9ef; --bg:#161a22; --muted:#a3acbd; --line:#323a4a; --accent:#7fb0ff; --band:#1f2430; --ok:#6fd08c; --off:#e6b655; } }
+        body { margin:0; background:var(--bg); color:var(--fg); font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif; line-height:1.7; }
+        a { color:var(--accent); }
+        header.app-nav { background:var(--band); border-bottom:1px solid var(--line); }
+        header.app-nav .inner { max-width:72rem; margin:0 auto; padding:.5rem 1rem; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center; }
+        header.app-nav .brand { font-weight:700; margin-right:auto; }
+        header.app-nav .version { font-weight:400; font-size:.85rem; color:var(--muted); margin-left:.5rem; }
+        header.app-nav form { margin:0; }
+        header.app-nav button { font:inherit; padding:.15rem .7rem; }
+        main { max-width:72rem; margin:0 auto; padding:1.2rem 1rem 4rem; }
+        .flash { padding:.5rem .8rem; border:1px solid var(--line); border-radius:.4rem; margin:.6rem 0; }
+        .flash.success { border-color:var(--ok); } .flash.error, .flash.warning { border-color:var(--off); }
+        .muted { color:var(--muted); }
+        a.btn { display:inline-block; padding:.25rem .9rem; border:1px solid var(--accent); border-radius:.3rem; text-decoration:none; }
+        table.list { width:100%; border-collapse:collapse; }
+        table.list th, table.list td { border-bottom:1px solid var(--line); padding:.35rem .5rem; text-align:left; vertical-align:top; }
+        table.list th { background:var(--band); position:sticky; top:0; }
+        .badge { display:inline-block; padding:0 .5rem; border-radius:.8rem; font-size:.85rem; border:1px solid currentColor; white-space:nowrap; }
+        .badge.pub { color:var(--ok); } .badge.priv { color:var(--off); }
+        form.filter { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:end; border:1px solid var(--line); border-radius:.5rem; padding:.7rem 1rem; margin:.8rem 0; }
+        form.filter label { display:flex; flex-direction:column; font-size:.85rem; color:var(--muted); }
+        form.filter input, form.filter select { font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:.3rem; padding:.25rem .5rem; }
+        footer.app-footer { border-top:1px solid var(--line); }
+        footer.app-footer .inner { max-width:72rem; margin:0 auto; padding:.6rem 1rem; font-size:.85rem; text-align:right; }
+    </style>
+</head>
+<body>
+<header class="app-nav">
+    <div class="inner">
+        <span class="brand">業績管理ツール<span class="version">Gyoseki {{ app_version }}</span></span>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.index') }}">トップ</a>
+        <a href="{{ url_for('main.achievements') }}">業績一覧</a>
+        <a href="{{ url_for('main.records_index') }}">その他の記録</a>
+        <a href="{{ url_for('main.profile_edit') }}">研究者情報</a>
+        <a href="{{ url_for('main.exports_index') }}">Excel出力</a>
+        <a href="{{ url_for('main.csv_index') }}">CSV入出力</a>
+        <a href="{{ url_for('main.json_index') }}">JSON入出力</a>
+        <a href="{{ url_for('main.researchmap_index') }}">researchmap連携</a>
+        {% if config.get('STANDALONE') and current_user.role == 'admin' %}<a href="{{ url_for('main.backup_index') }}">バックアップ</a>{% endif %}
+        {% if current_user.role == 'admin' %}<a href="{{ url_for('main.admin_users') }}">利用者管理</a>{% endif %}
+        <a href="{{ url_for('main.account_password') }}">パスワード変更</a>
+        {% if config.get('STANDALONE') %}<a href="{{ url_for('recovery.manage') }}">復旧用の符号</a>{% endif %}
+        <a href="{{ url_for('public.publications_page', preview=1) }}">公開ページのプレビュー</a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <span class="muted">{{ current_user.username }}</span>
+            <button type="submit">ログアウト</button>
+        </form>
+        {% endif %}
+    </div>
+</header>
+<main>
+    {% if config.get('STANDALONE') and current_user.is_authenticated %}
+    <div id="update-banner" class="flash" style="display:none"></div>
+    {% endif %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+{% if config.get('STANDALONE') and current_user.is_authenticated %}
+<script>
+(function () {
+  var banner = document.getElementById('update-banner');
+  if (!banner) return;
+  var csrf = '{{ csrf_token() }}';
+  function post(action, version) {
+    return fetch('/update-check/settings', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+      body: JSON.stringify({action: action, version: version || null})
+    }).then(function (r) { return r.json(); }).catch(function () { return null; });
+  }
+  function show(html) { banner.innerHTML = html; banner.style.display = ''; }
+  function hide() { banner.style.display = 'none'; }
+  function showUpdate(s) {
+    show('Gyosekiの新しい版 ' + s.latest + ' があります（現在の版は ' + s.current + ' です）。' +
+      '自動では置き換えません。 ' +
+      '<a href="' + s.url + '" target="_blank" rel="noopener">配布ページを開く</a> ' +
+      '<button type="button" id="update-later">あとで</button> ' +
+      '<button type="button" id="update-skip">この版は知らせない</button> ' +
+      '<button type="button" id="update-disable">起動時の確認を止める</button>');
+    document.getElementById('update-later').onclick = hide;
+    document.getElementById('update-skip').onclick = function () { post('skip', s.latest).then(hide); };
+    document.getElementById('update-disable').onclick = function () { post('disable').then(hide); };
+  }
+  // 版表示の横に、手動確認の入口を置く
+  var version = document.querySelector('header.app-nav .version');
+  if (version) {
+    var check = document.createElement('button');
+    check.type = 'button';
+    check.textContent = '新しい版を確認';
+    check.style.marginLeft = '.6rem';
+    check.onclick = function () {
+      check.disabled = true;
+      show('新しい版を確認しています…');
+      post('check').then(function (s) {
+        check.disabled = false;
+        if (!s || !s.latest) {
+          show('新しい版を確認できませんでした。接続できない場合は、作業はそのまま続けられます。 ' +
+               '<button type="button" id="update-close">閉じる</button>');
+          document.getElementById('update-close').onclick = hide;
+        } else if (s.update_available) {
+          showUpdate(s);
+        } else {
+          show('新しい版はありません。現在の版（' + s.current + '）が最新です。' +
+               (s.enabled ? '' : '起動時の確認は止めてあります。') + ' ' +
+               (s.enabled ? '' : '<button type="button" id="update-enable">起動時に確認する</button> ') +
+               '<button type="button" id="update-close">閉じる</button>');
+          document.getElementById('update-close').onclick = hide;
+          var enable = document.getElementById('update-enable');
+          if (enable) enable.onclick = function () { post('enable').then(hide); };
+        }
+      });
+    };
+    version.after(check);
+  }
+  fetch('/update-check').then(function (r) { return r.json(); }).then(function (s) {
+    if (s && s.update_available) showUpdate(s);
+  }).catch(function () {});
+})();
+</script>
+{% endif %}
+</body>
+</html>

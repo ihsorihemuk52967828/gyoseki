@@ -1,0 +1,156 @@
+{% extends "layout.html" %}
+{% set is_new = (mode == "new") %}
+{% block title %}{{ spec.title }}{{ "の追加" if is_new else "の編集" }} | 業績管理ツール{% endblock %}
+{% block content %}
+<style>
+    .field-error { color: var(--off); font-size:.9rem; display:block; }
+    form.edit fieldset { border:1px solid var(--line); border-radius:.5rem; margin:1rem 0; padding:.6rem 1rem 1rem; }
+    form.edit legend { font-weight:700; padding:0 .4rem; }
+    form.edit .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.6rem 1rem; }
+    form.edit label { display:flex; flex-direction:column; font-size:.9rem; color:var(--muted); }
+    form.edit input[type=text], form.edit input[type=number], form.edit input[type=date], form.edit select, form.edit textarea { font:inherit; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:.3rem; padding:.3rem .5rem; }
+    form.edit textarea { min-height:4.5rem; }
+    form.edit .wide { grid-column:1 / -1; }
+    .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(18rem,1fr)); gap:.2rem 1rem; }
+    .checks label { flex-direction:row; gap:.4rem; align-items:center; color:var(--fg); }
+    table.rows td, table.rows th { padding:.2rem .3rem; vertical-align:top; }
+    table.rows input[type=text] { width:100%; box-sizing:border-box; }
+    .actions { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; }
+</style>
+
+<p><a href="{{ url_for('main.index') }}">← トップへ戻る</a>　<a href="{{ url_for('main.records_index') }}">その他の記録へ</a>　<a href="{{ url_for('main.records_list', slug=spec.slug) }}">{{ spec.title }}の一覧へ</a></p>
+<h1>{{ spec.title }}{{ "の追加" if is_new else "の編集（ID " ~ record_id ~ "）" }}</h1>
+
+{% if record is not none and record.deleted_at %}
+<div class="flash warning">
+    この記録は削除済みです（{{ record.deleted_at.strftime('%Y-%m-%d %H:%M') }}）。編集するには、復元してください。
+    <form method="post" action="{{ url_for('main.records_restore', slug=spec.slug, record_id=record_id) }}" style="display:inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">復元する</button>
+    </form>
+</div>
+{% endif %}
+
+{% if form.errors %}
+<div class="flash error">入力に誤りがあります。<ul>{% for key, message in form.errors.items() %}<li>{{ message }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<form class="edit" method="post" autocomplete="off">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="version" value="{{ form.version }}">
+    <fieldset {% if record is not none and record.deleted_at %}disabled{% endif %}>
+        <legend>内容</legend>
+        <div class="grid">
+            {% for f in spec.fields %}
+            {% set value = form.fields[f.name] %}
+            <label class="{{ 'wide' if f.wide or f.kind == 'textarea' }}">{{ f.label }}{{ "（必須）" if f.required }}
+                {% if f.kind == "textarea" %}
+                    <textarea name="{{ f.name }}">{{ value }}</textarea>
+                {% elif f.kind == "date" %}
+                    <input type="date" name="{{ f.name }}" value="{{ value }}">
+                {% elif f.kind == "select" %}
+                    <select name="{{ f.name }}">
+                        <option value="">{{ "選んでください" if f.required else "（なし）" }}</option>
+                        {% for ovalue, olabel in options[f.name] %}<option value="{{ ovalue }}" {% if value == ovalue %}selected{% endif %}>{{ olabel }}</option>{% endfor %}
+                    </select>
+                {% else %}
+                    <input type="text" name="{{ f.name }}" value="{{ value }}" {% if f.max_length %}maxlength="{{ f.max_length }}"{% endif %}
+                           {% if f.placeholder %}placeholder="{{ f.placeholder }}"{% endif %} {% if f.suggestions %}list="dl-{{ f.name }}"{% endif %}>
+                    {% if f.suggestions %}<datalist id="dl-{{ f.name }}">{% for s in f.suggestions %}<option value="{{ s }}">{% endfor %}</datalist>{% endif %}
+                {% endif %}
+                {% if f.help %}<span class="muted">{{ f.help }}</span>{% endif %}
+                {% if form.errors.get(f.name) %}<span class="field-error">{{ form.errors[f.name] }}</span>{% endif %}
+            </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    {% for m in spec.multis %}
+    <fieldset {% if record is not none and record.deleted_at %}disabled{% endif %}>
+        <legend>{{ m.label }}</legend>
+        <div class="checks">
+            {% for ovalue, olabel in multi_options[m.name] %}
+            <label><input type="checkbox" name="{{ m.name }}" value="{{ ovalue }}" {% if ovalue in form.multis[m.name] %}checked{% endif %}> {{ olabel }}</label>
+            {% endfor %}
+        </div>
+        {% if m.help %}<p class="muted">{{ m.help }}</p>{% endif %}
+        {% if form.errors.get(m.name) %}<span class="field-error">{{ form.errors[m.name] }}</span>{% endif %}
+    </fieldset>
+    {% endfor %}
+
+    {% for cs in spec.children %}
+    <fieldset {% if record is not none and record.deleted_at %}disabled{% endif %}>
+        <legend>{{ cs.label }}</legend>
+        {% if cs.help %}<p class="muted">{{ cs.help }}「削除」にチェックすると、保存時にその行を外します。新しい方は、空の行に氏名を入れてください（登録済みの人物と同じ名前なら、同じ人物として扱います）。</p>{% endif %}
+        {% for key, message in form.errors.items() if key.startswith(cs.name ~ '_') %}<span class="field-error">{{ message }}</span>{% endfor %}
+        <input type="hidden" name="{{ cs.name }}_count" value="{{ form.children[cs.name] | length }}">
+        <table class="rows" style="width:100%">
+            <thead><tr><th style="width:4rem">順</th><th style="width:40%">氏名</th><th>{{ cs.role_label }}</th><th style="width:4rem">削除</th></tr></thead>
+            <tbody>
+            {% for row in form.children[cs.name] %}
+                {% set i = loop.index0 %}
+                <tr>
+                    <td><input type="number" name="{{ cs.name }}_{{ i }}_order" min="1" max="99" value="{{ row.order }}" style="width:3.5rem">
+                        <input type="hidden" name="{{ cs.name }}_{{ i }}_id" value="{{ row.id }}">
+                        <input type="hidden" name="{{ cs.name }}_{{ i }}_person" value="{{ row.person_id }}"></td>
+                    <td><input type="text" name="{{ cs.name }}_{{ i }}_name" maxlength="{{ cs.name_max }}" value="{{ row.name }}"></td>
+                    <td><input type="text" name="{{ cs.name }}_{{ i }}_role" maxlength="{{ cs.role_max }}" value="{{ row.role }}"></td>
+                    <td>{% if row.id or row.person_id %}<input type="checkbox" name="{{ cs.name }}_{{ i }}_delete" value="1" {% if row.delete %}checked{% endif %}>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <p><button type="submit" name="add_rows" value="1">行を追加して再表示（保存はしません）</button></p>
+    </fieldset>
+    {% endfor %}
+
+    <fieldset {% if record is not none and record.deleted_at %}disabled{% endif %}>
+        <legend>公開・並び</legend>
+        <div class="grid">
+            <label style="flex-direction:row; gap:.5rem; align-items:center">
+                <input type="checkbox" name="is_public" value="1" {% if form.is_public %}checked{% endif %}> 公開する
+            </label>
+            <label>表示順（空欄＝自動：最後の番号＋1）
+                <input type="number" name="display_order" min="0" value="{{ form.display_order }}" placeholder="自動" style="width:7rem">
+                {% if form.errors.get('display_order') %}<span class="field-error">{{ form.errors['display_order'] }}</span>{% endif %}
+            </label>
+        </div>
+        <p class="muted">公開の設定は、今後の公開ページや教員業績調書の出力で使います。現在の公開ページには、業績だけが表示されます。</p>
+    </fieldset>
+    {% if not (record is not none and record.deleted_at) %}
+    <div class="actions">
+        <button type="submit">{{ "追加する" if is_new else "保存する" }}</button>
+        <a href="{{ url_for('main.records_list', slug=spec.slug) }}">キャンセル</a>
+    </div>
+    {% endif %}
+</form>
+
+{% if not is_new and not record.deleted_at %}
+<p style="margin-top:1.5rem">
+    <form method="post" action="{{ url_for('main.records_public', slug=spec.slug, record_id=record_id) }}" style="display:inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="value" value="{{ 0 if record.is_public else 1 }}">
+        <button type="submit">{{ "非公開にする" if record.is_public else "公開にする" }}</button>
+    </form>
+    <form method="post" action="{{ url_for('main.records_delete', slug=spec.slug, record_id=record_id) }}" style="display:inline"
+          onsubmit="return confirm('この記録を削除しますか？（あとで復元できます）');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">削除する</button>
+    </form>
+</p>
+{% endif %}
+
+{% if not is_new %}
+<h2>変更履歴</h2>
+<table class="list">
+    <thead><tr><th>日時</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for log in history %}
+        <tr><td>{{ log.created_at.strftime('%Y-%m-%d %H:%M:%S') if log.created_at else "—" }}</td>
+            <td>{{ {"create": "追加", "update": "更新", "publish": "公開にした", "unpublish": "非公開にした", "delete": "削除", "restore": "復元"}.get(log.action, log.action) }}</td></tr>
+    {% else %}
+        <tr><td colspan="2" class="muted">このツールでの変更履歴はありません。</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
